@@ -1,0 +1,19 @@
+html, body, #game {
+    margin: 0;
+    background-color: black;
+}
+
+#game {
+    
+    
+}
+
+.stock {
+    width: 200px;
+    height: 200px;
+    text-align: center;
+    padding-top: 10px;
+    color: green;
+    border: solid 1px white;
+    background-color: ;
+}
