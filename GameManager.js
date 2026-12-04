@@ -4,7 +4,7 @@ export class GameManager {
   constructor(targetEl) {
     
     this.targetEl = targetEl;
-    this.deltaTime = 0;
+    this.deltaTime = 0.5;
     this.lastTime = 0;
     this.isRunning = true;
     this.frameRequest = null;

@@ -30,14 +30,20 @@ export class Stock{
         return html;
     }
 
-    update(deltaTime){
-        let R = Math.random();
-        if(R > 0.7){
-            this.value += 1
-        } else if (R < 0.3){
-            this.value -= 1
-        }
 
+
+    update(deltaTime){
+
+        this.tickTimer += deltaTime;
+
+        if(this.tickTimer >= this.tickRate){
+            this.tickTimer -= this.tickRate;
+
+
+
+            let R = Math.random() * 1;
+
+            let formula = R * 4 / 0.05;
 
         if(R < this.value) {
             this.ValueHTML.style.color = "yellow";
@@ -50,10 +56,17 @@ export class Stock{
             this.status.innerText = "▼"
             this.status.style.color = "red"
         }
+
+        
     }
+  
+        
 
     draw(){
-        this.ValueHTML.style.fontSize = "20px"
+        this.ValueHTML.style.fontSize = "20px";
+        this.ValueHTML.style.fontFamily = "Sans Serif";
+
+
         this.ValueHTML.innerText = this.value;
     }
 }
