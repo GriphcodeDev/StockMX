@@ -3,9 +3,11 @@ export class Stock{
         this.Player = player;
         this.name = name;
         this.targetEl = targetEl;
-        this.value = 1;
+        this.value = 100;
         this.HTML = this.buildHTML();
         this.ValueHTML = this.HTML.querySelector("p");
+        this.status = this.HTML.querySelector("span")
+        
     }
 
     buildHTML(){
@@ -13,12 +15,15 @@ export class Stock{
         html.classList.add("stock");
         let text = document.createElement("h3");
         let value = document.createElement("p");
+        let status = document.createElement("span");
+        status.classList.add("statusStock")
+        value.classList.add("stockPrice");
         value.innerText = this.value;
         text.innerText = this.name;
-        html.append(value, text);
+        html.append(value,status,text);
 
         html.addEventListener("click", () => {
-            this.Player.recive(this);
+            this.Player.Transaction(this.name, this.value);
         })
 
         this.targetEl.append(html);
@@ -35,10 +40,15 @@ export class Stock{
 
 
         if(R < this.value) {
-            this.ValueHTML.style.color = "green";
+            this.ValueHTML.style.color = "yellow";
+            this.status.innerText = "▲"
+            this.status.style.color = "yellow"
+            
 
         } else if (R > this.value) {
             this.ValueHTML.style.color = "red";
+            this.status.innerText = "▼"
+            this.status.style.color = "red"
         }
     }
 

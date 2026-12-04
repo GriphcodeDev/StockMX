@@ -1,29 +1,45 @@
 export class Player{
     constructor(){
-        this.money = 100;
+        this.money = 1000;
         this.totalProfit = 0;
         this.totalLoss = 0;
+        this.walletEl = this.wallet();
+        
   
 
     }
 
     wallet() {
         let displayWallet = document.createElement("div");
-        displayWallet.style.width = 100 + "px";
-        displayWallet.style.height = 50 + "px";
-        displayWallet.style.backgroundColor = "purple";
-        displayWallet.style.padding = 50 + "px";
-        displayWallet.style.color = "white";
+        displayWallet.classList.add("wallet");
         
 
 
-        displayWallet.innerText = this.money + "$ - Current Balance";
+        displayWallet.innerText = [
+            this.money + "$",
+            this.totalLoss + "P",
+            this.totalLoss + "L"
+
+        ];
+        
+        document.getElementById("game").append(displayWallet);
         
         return displayWallet;
     }
 
- 
-    recive(stock){
-        console.log(stock);
+    
+    Transaction(stockname, stockvalue) {
+       this.money -= stockvalue;
+       this.walletEl.innerText = [
+            this.money + "$",
+            this.totalLoss + "P",
+            this.totalLoss + "L"
+
+        ];
+    }
+
+
+    recive(stockname, stockvalue){
+        console.log(stockvalue);
     }
 }

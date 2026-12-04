@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Red Bull",
+    "value": 1.0
+  },
+  {
+    "name": "Pringles",
+    "value": 0.85
+  },
+  {
+    "name": "Coca-Cola",
+    "value": 1.2
+  },
+  {
+    "name": "Monster Energy",
+    "value": 0.95
+  },
+  {
+    "name": "McDonald's",
+    "value": 1.35
+  },
+  {
+    "name": "Nike",
+    "value": 1.1
+  },
+  {
+    "name": "Apple",
+    "value": 1.5
+  },
+  {
+    "name": "Samsung",
+    "value": 1.25
+  },
+  {
+    "name": "Spotify",
+    "value": 1.05
+  },
+  {
+    "name": "Nintendo",
+    "value": 1.3
+  }
+]
