@@ -3,12 +3,11 @@ export class Stock{
         this.Player = player;
         this.name = name;
         this.targetEl = targetEl;
-        this.value = 1;
+        this.value = 100;
         this.HTML = this.buildHTML();
         this.ValueHTML = this.HTML.querySelector("p");
-        this.tickRate = 0.1;
-        this.tickTimer = 0;
-        this.history = [];
+        this.status = this.HTML.querySelector("span")
+        
     }
 
     buildHTML(){
@@ -16,12 +15,15 @@ export class Stock{
         html.classList.add("stock");
         let text = document.createElement("h3");
         let value = document.createElement("p");
+        let status = document.createElement("span");
+        status.classList.add("statusStock")
+        value.classList.add("stockPrice");
         value.innerText = this.value;
         text.innerText = this.name;
-        html.append(value, text);
+        html.append(value,status,text);
 
         html.addEventListener("click", () => {
-            this.Player.recive(this);
+            this.Player.Transaction(this.name, this.value);
         })
 
         this.targetEl.append(html);
@@ -43,23 +45,16 @@ export class Stock{
 
             let formula = R * 4 / 0.05;
 
-            if(R > 0.9){
-                this.value += 1
-            } else if (R < 0.1){
-                this.value -= 1
-            }
+        if(R < this.value) {
+            this.ValueHTML.style.color = "yellow";
+            this.status.innerText = "▲"
+            this.status.style.color = "yellow"
+            
 
-
-            if(R < this.value) {
-                this.ValueHTML.style.color = "green";
-
-            } else if (R > this.value) {
-                this.ValueHTML.style.color = "red";
-            }
-
-            this.history.push(this.value);
-            console.log(this.history.push(this.value))
-
+        } else if (R > this.value) {
+            this.ValueHTML.style.color = "red";
+            this.status.innerText = "▼"
+            this.status.style.color = "red"
         }
 
         
